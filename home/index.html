@@ -3,92 +3,174 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./css/style.css">
-    <title>Personal Profile Web Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d1224">
+    <meta name="description" content="Personal profile of Ashly Jude Degala">
+    <title>Ashly Jude Degala | Personal Profile</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="js/vue.js" defer></script>
 </head>
+
 <body>
+    <div id="app">
+        <a class="skip-link" href="#main-content">Skip to content</a>
 
-<div id="app">
+        <header class="topbar">
+            <div class="topbar-inner">
+                <a class="wordmark" href="#" aria-label="Ashly Jude Degala home">
+                    ASHLY<span>.</span>
+                </a>
 
-    <h1>Personal Profile Web Page</h1>
+                <nav aria-label="Main navigation">
+                    <a href="#about">About</a>
+                    <a href="#education">Education</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#interests">Interests</a>
+                    <a href="#gallery">Gallery</a>
+                </nav>
 
-    <div class="profile">
-
-        <div class="section">
-            <h2 id="about">About Me</h2>
-            <p>Name: Ashly Jude Degala</p>
-        </div>
-
-        <div class="section">
-            <h2 id="education">Education</h2>
-            <p>Computer Science with specialization in Software Systems</p>
-        </div>
-
-        <div class="section">
-            <h2 id="experience">IT Experience</h2>
-
-            <table>
-                <tr>
-                    <th>Experience</th>
-                    <th>Description</th>
-                </tr>
-                <tr>
-                    <td>Programming</td>
-                    <td>Basic knowledge of programming.</td>
-                </tr>
-                <tr>
-                    <td>Web Development</td>
-                    <td>Basic HTML and CSS experience.</td>
-                </tr>
-                <tr>
-                    <td>Database</td>
-                    <td>Basic knowledge of database design.</td>
-                </tr>
-            </table>
-        </div>
-
-        <div class="section">
-            <h2 id="hobbies">Hobbies</h2>
-            <ul>
-                <li>Gaming</li>
-                <li>Movies</li>
-            </ul>
-        </div>
-
-        <div class="section">
-            <h2 id="goals">Goals in Life / Dream</h2>
-            <p>
-                My goal in life is to become a successful professional
-                in the IT industry, continuously improve my technical
-                skills, and build useful applications that can help others.
-            </p>
-        </div>
-
-        <div class="section">
-            <h2 id="gallery">Picture Gallery</h2>
-
-            <div class="gallery">
-                <img src="data:image/jpeg;base64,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"
-                 alt="Spiderman" width="500" height="500">
+                <a class="nav-button" href="#goals">
+                    My Goals <span>↗</span>
+                </a>
             </div>
-        </div>
+        </header>
 
-        <div class="section">
-            <h2>Sample Image Gallery</h2>
+        <main id="main-content" class="page-container">
 
-            <div class="gallery">
-                <div v-for="image in images" :key="image.id">
-                    <img :src="image.src" :alt="image.alt">
-                    <p>{{ image.alt }}</p>
+            <section class="profile-card" aria-labelledby="profile-name">
+                <div class="cover">
+                    <div class="cover-grid"></div>
+                    <div class="cover-orb orb-one"></div>
+                    <div class="cover-orb orb-two"></div>
+                    <p class="cover-caption">PERSONAL PROFILE / 2026</p>
                 </div>
+
+                <div class="profile-body">
+                    <div class="avatar" aria-label="Ashly Jude initials">AJ</div>
+
+                    <div class="profile-details">
+                        <p class="overline">COMPUTER SCIENCE STUDENT</p>
+                        <h1 id="profile-name">{{ profile.name }}</h1>
+                        <p class="profile-headline">
+                            {{ profile.course }} · {{ profile.specialization }}
+                        </p>
+                        <p class="profile-summary">
+                            {{ profile.summary }}
+                        </p>
+                    </div>
+
+                    <a class="profile-action" href="#about">
+                        Explore profile <span>↓</span>
+                    </a>
+                </div>
+            </section>
+
+            <div class="content-layout">
+
+                <div class="main-column">
+
+                    <section class="content-card" id="about">
+                        <p class="section-number">01 — INTRODUCTION</p>
+                        <h2>About Me</h2>
+                        <p class="body-copy">
+                            {{ profile.about }}
+                        </p>
+                    </section>
+
+                    <section class="content-card" id="education">
+                        <p class="section-number">02 — ACADEMIC BACKGROUND</p>
+                        <h2>Education</h2>
+
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div>
+                                <h3>{{ education.course }}</h3>
+                                <p class="muted">
+                                    {{ education.specialization }}
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-card" id="experience">
+                        <p class="section-number">03 — TECHNICAL BACKGROUND</p>
+                        <h2>IT Experience</h2>
+
+                        <div class="experience-list">
+                            <article
+                                class="experience-item"
+                                v-for="(item, index) in experiences"
+                                :key="item.title"
+                            >
+                                <span class="experience-index">
+                                    {{ String(index + 1).padStart(2, '0') }}
+                                </span>
+
+                                <div>
+                                    <h3>{{ item.title }}</h3>
+                                    <p>{{ item.description }}</p>
+                                </div>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section class="content-card" id="gallery">
+                        <p class="section-number">04 — PERSONAL COLLECTION</p>
+                        <h2>Picture Gallery</h2>
+
+                        <div class="gallery-grid">
+                            <figure
+                                class="gallery"
+                                v-for="image in images"
+                                :key="image.src"
+                            >
+                                <img
+                                    :src="image.src"
+                                    :alt="image.alt"
+                                    loading="lazy"
+                                >
+                                <figcaption>{{ image.caption }}</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                </div>
+
+                <aside class="side-column">
+
+                    <section class="content-card side-card" id="interests">
+                        <p class="section-number">PERSONAL</p>
+                        <h2>Interests</h2>
+
+                        <div
+                            class="side-item"
+                            v-for="interest in interests"
+                            :key="interest.title"
+                        >
+                            <h3>{{ interest.title }}</h3>
+                            <p>{{ interest.description }}</p>
+                        </div>
+                    </section>
+
+                    <section class="content-card side-card" id="goals">
+                        <p class="section-number">LOOKING AHEAD</p>
+                        <h2>Goals in Life</h2>
+                        <p class="body-copy">
+                            {{ profile.goal }}
+                        </p>
+                    </section>
+
+                    <div class="side-note">
+                        <p>LEARN. DEVELOP. CREATE.</p>
+                        <span>Personal Profile</span>
+                    </div>
+
+                </aside>
+
             </div>
-        </div>
+        </main>
     </div>
-</div>
-
-<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
-<script src="js/vue.js"></script>
-
 </body>
 </html>
