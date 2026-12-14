@@ -74,8 +74,17 @@
             </div>
         </div>
 
-    </div>
+        <div id="app" class="section">
+            <h2>Vue.js Image Gallery</h2>
 
+            <div class="gallery">
+                <div v-for="image in images" :key="image.id">
+                    <img :src="image.src" :alt="image.alt">
+                    <p>{{ image.alt }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
 
 <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
