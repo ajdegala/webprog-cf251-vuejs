@@ -58,7 +58,7 @@ createApp({
                 {
                     src: "images/image3.jpg",
                     alt: "Gallery image 3",
-                    caption: "Spider-Man"
+                    caption: "Image 3"
                 }
             ]
         };
